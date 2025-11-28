@@ -1,0 +1,78 @@
+:root{
+  --bg:#f5f7fb;
+  --card:#fff;
+  --accent:#0b69ff;
+  --muted:#666;
+}
+
+*{box-sizing:border-box}
+body,html,#root{height:100%; margin:0; font-family:Inter,system-ui,Arial,sans-serif; background:var(--bg)}
+
+.page{max-width:1100px; margin:28px auto; padding:20px}
+.header{text-align:center; margin-bottom:18px}
+.header h1{margin:0; font-size:28px}
+.subtitle{margin:6px 0 0; color:var(--muted)}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+  margin-bottom:26px;
+}
+
+/* CARD */
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:16px;
+  box-shadow:0 8px 20px rgba(11,105,255,0.06);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  transition:transform .18s ease, box-shadow .18s;
+  animation:fadeUp .35s ease both;
+}
+.card:hover{transform:translateY(-6px); box-shadow:0 12px 30px rgba(11,105,255,0.09)}
+
+.avatar{
+  width:86px; height:86px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:34px; color:white; font-weight:700;
+  background:linear-gradient(135deg,#6d8cff,#0b69ff);
+  box-shadow:0 6px 12px rgba(11,105,255,0.12);
+}
+
+/* info */
+.info{ text-align:center }
+.info .name{ margin:0 0 6px; font-size:18px }
+.info p{ margin:4px 0; color:var(--muted); font-size:14px }
+
+/* actions */
+.card-actions{ width:100%; display:flex; gap:8px; justify-content:center }
+.btn{
+  padding:8px 12px; border-radius:8px; border:1px solid rgba(0,0,0,0.06);
+  background:white; cursor:pointer; font-weight:600;
+}
+.btn.primary{ background:var(--accent); color:white; border:none }
+.btn.ghost{ background:transparent; color:var(--accent); border:1px solid rgba(11,105,255,0.14) }
+
+/* FORM PANEL */
+.form-panel{
+  background:var(--card);
+  padding:16px; border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.04);
+  animation:slideIn .4s ease both;
+}
+.form { display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.form input{
+  padding:10px; border-radius:8px; border:1px solid #d6dbe8; font-size:14px;
+}
+
+/* small screens */
+@media (max-width:520px){ .form { grid-template-columns: 1fr } }
+
+/* Animations */
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px)} to {opacity:1; transform:none} }
+@keyframes slideIn{ from{ opacity:0; transform:translateY(18px)} to{ opacity:1; transform:none } }
